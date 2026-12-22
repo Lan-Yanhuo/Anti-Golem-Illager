@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="${loader_version_range}"
+loaderVersion="[1,)"
 license="${mod_license}"
 
 [[mods]]
@@ -8,10 +8,11 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description="${mod_description}"
+enumExtensions="META-INF/enumextensions.json"
 
 [[dependencies.${mod_id}]]
-modId="forge"
-versionRange="${forge_version_range}"
+modId="neoforge"
+versionRange="${neo_version_range}"
 mandatory=true
 
 [[dependencies.${mod_id}]]

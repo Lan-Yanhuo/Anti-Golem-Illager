@@ -1,65 +1,90 @@
 plugins {
-    // 钉选 6.0.54（MDK 写 [6.0,6.2)）；版本更新时同步 versions.js 矩阵。
-    id 'net.minecraftforge.gradle' version '6.0.54'
-    id 'eclipse'
-    id 'idea'
+    id 'java-library'
     id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.144'
+    id 'idea'
 }
 
-version = "1.0.0"
-group = "dev.agi"
-archivesBaseName = "agi"
+version = mod_version
+group = mod_group_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+base {
+    archivesName = mod_id
+}
 
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
-    copyIdeResources = true
+// maven.neoforged.net is unreachable from some networks; use the official
+// NeoForged ForgeCDN mirrors. Drop the plugin's defaults so Gradle does not
+// wait on the blocked host first, then add the equivalent endpoints back.
+repositories {
+    clear()
+    maven {
+        name = 'Mojang Minecraft Libraries'
+        url = uri('https://libraries.minecraft.net/')
+    }
+    maven {
+        name = 'NeoForged Releases Mirror'
+        url = uri('https://neoforged.forgecdn.net/releases')
+    }
+    maven {
+        name = 'NeoForged Mojang Meta Mirror'
+        url = uri('https://neoforged.forgecdn.net/mojang-meta')
+    }
+    mavenCentral()
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// The NFRT 2.0.24 / NeoForge 21.1.268 JDK compile path fails on this Windows
+// environment while recompiling Minecraft's own sources (a null diagnostic at
+// net.minecraft.world.ticks.package-info). The Eclipse compiler is bundled with
+// NFRT and produces the same Minecraft artifacts successfully.
+neoFormRuntime {
+    useEclipseCompiler = true
+}
+
+neoForge {
+    version = project.neo_version
     runs {
         client {
-            workingDirectory project.file('run-client')
+            client()
         }
         server {
-            workingDirectory project.file('run')
-        }
-        gameTestServer {
-            workingDirectory project.file('run')
+            server()
+            programArgument '--nogui'
         }
         data {
-            workingDirectory project.file('run')
-            args '--mod', mod_id, '--all'
+            data()
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
         }
     }
 }
 
-repositories {
-    mavenCentral()
-}
+// runData 输出挂进资源源集，随 jar 打包（勿手动改 generated 文件）。
+sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-dependencies {
-    minecraft "net.minecraftforge:forge:1.20.1-47.3.0"
-}
-
-// mods.toml / pack.mcmeta 里的 ${mod_id} 等由 Gradle expand 替换（与 scaffold 的 {{}} 不冲突）。
-def replaceProperties = [
-    minecraft_version: "1.20.1", forge_version: "47.3.0",
-    minecraft_version_range: "[1.20.1,1.21)",
-    forge_version_range: "[47,)",
-    loader_version_range: "[47,)",
-    mod_id: "agi", mod_name: mod_name, mod_license: mod_license,
-    mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description,
-]
-
+// 只在 neoforge.mods.toml 上做占位符展开，其它资源文件原样复制。
+// 注意：expand 底层是 Groovy 模板引擎，会把它看到的任何“美元号+花括号”片段
+// 当作表达式求值——资源文件里出现非占位符的该类写法会让构建以模板解析失败报错。
 processResources {
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties }
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand project.properties
+    }
 }
 
 jar {
     manifest {
         attributes([
-            "Specification-Title": mod_id,
-            "Implementation-Version": project.version,
+                "Specification-Title"     : mod_id,
+                "Specification-Vendor"    : mod_authors,
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : mod_authors,
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
-    finalizedBy 'reobfJar'
 }

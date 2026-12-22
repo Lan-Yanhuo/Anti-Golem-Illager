@@ -16,10 +16,9 @@ import net.minecraft.util.Mth;
 
 /**
  * Two low, counter-rotating wind rings under the feet while the archer is
- * windborne. The texture is the 1.21.1 Breeze wind sheet
- * (assets/minecraft/textures/entity/breeze/breeze_wind.png) copied into this
- * mod; the additive energy-swirl render type gives it the same translucent,
- * unlit look in 1.20.1 without needing the 1.21 render pipeline.
+ * windborne. The texture is the Breeze wind sheet copied from Minecraft 1.21.1
+ * into this mod; the additive energy-swirl render type gives it the same
+ * translucent, unlit look without needing a custom shader.
  *
  * <p>The layer first undoes the living-entity renderer's base flip / height
  * translation / model scale, then draws the rings in ordinary blocks around
@@ -28,7 +27,7 @@ import net.minecraft.util.Mth;
  */
 public class WardWindLayer extends RenderLayer<AntiGolemIllager, IllagerModel<AntiGolemIllager>> {
     private static final ResourceLocation WIND_TEXTURE =
-            new ResourceLocation(Agi.MODID, "textures/entity/anti_golem_illager_wind.png");
+            ResourceLocation.fromNamespaceAndPath(Agi.MODID, "textures/entity/anti_golem_illager_wind.png");
 
     private static final int SEGMENTS = 40;
     private static final float DOUBLE_PI = (float) (Math.PI * 2.0D);
@@ -89,12 +88,11 @@ public class WardWindLayer extends RenderLayer<AntiGolemIllager, IllagerModel<An
 
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose,
                                float x, float y, float z, float u, float v) {
-        consumer.vertex(pose.pose(), x, y, z)
-                .color(205, 238, 255, 230)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .normal(pose.normal(), 0.0F, 1.0F, 0.0F)
-                .endVertex();
+        consumer.addVertex(pose.pose(), x, y, z)
+                .setColor(205, 238, 255, 230)
+                .setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(LightTexture.FULL_BRIGHT)
+                .setNormal(pose, 0.0F, 1.0F, 0.0F);
     }
 }

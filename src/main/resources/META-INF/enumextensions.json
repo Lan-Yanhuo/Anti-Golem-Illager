@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/entity/raid/Raid$RaiderType",
+      "name": "AGI_ANTI_GOLEM_ILLAGER",
+      "constructor": "(Ljava/util/function/Supplier;[I)V",
+      "parameters": {
+        "class": "dev/agi/registry/RaidTypeParameters",
+        "field": "ANTI_GOLEM_ILLAGER_RAIDER_TYPE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:adventure/kill_a_mob",
+  "criteria": {
+    "killed_anti_golem_illager": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "agi:anti_golem_illager"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.agi.agi_era.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "agi:anti_golem_illager_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.agi.agi_era.title"
+    }
+  },
+  "requirements": [
+    [
+      "killed_anti_golem_illager"
+    ]
+  ]
+}

@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""RCON regression tests for the Anti-Golem Illager (v1.0.0).
+"""RCON regression tests for the Anti-Golem Illager (NeoForge 1.21.1 port).
 
-Run against a local Forge 1.20.1 dev server with RCON enabled.  The harness
+Run against a local NeoForge 1.21.1 dev server with RCON enabled.  The harness
 force-loads its own chunks, builds its own arena and drives vanilla commands;
 it does not change the mod.
+
+Run this suite with no players connected.  The arena is deliberately far from
+the world spawn, so command-summoned mobs would despawn immediately when the
+only player is elsewhere.  For checks that specifically need a connected
+player (raid waves and natural outpost spawns), use natural_spawn_test.py.
 """
 from __future__ import annotations
 
@@ -115,6 +120,14 @@ def expect(name: str, condition: bool, detail: object) -> None:
 
 def main() -> None:
     rcon = wait_for_rcon()
+    online = rcon.cmd("list")
+    if "There are 0 of" not in online:
+        rcon.close()
+        raise RconError(
+            "Disconnect all players before running this suite; the arena is far from "
+            "spawn and command-summoned mobs would despawn. Use natural_spawn_test.py "
+            "for player-dependent spawn checks."
+        )
     log: list[tuple[str, str]] = []
 
     def run(command: str) -> str:
@@ -233,6 +246,22 @@ def main() -> None:
         expect("the same hit consumes a charge once it can deal damage",
                number_after(field("zero_damage", "ShieldCharges")) == 2.0, "charges")
 
+        # 2b. Absorbed damage is still "zero final damage" for the ward.
+        run("kill @e[type=!minecraft:player]")
+        run('summon agi:anti_golem_illager 0 201 0 {Tags:["absorbed"],NoAI:1b,Silent:1b}')
+        run('summon minecraft:armor_stand 2 201 0 {Tags:["punch"],NoAI:1b,Invulnerable:1b}')
+        run('data merge entity @e[tag=absorbed,limit=1] {AbsorptionAmount:5.0f}')
+        run("damage @e[tag=absorbed,limit=1] 5 minecraft:mob_attack by @e[tag=punch,limit=1]")
+        time.sleep(1.1)
+        expect("a hit fully absorbed by the target does not consume a charge",
+               number_after(field("absorbed", "ShieldCharges")) == 3.0, "charges")
+        expect("a fully absorbed hit does not hurt the archer",
+               number_after(field("absorbed", "Health")) == 3.0, "health")
+        run("damage @e[tag=absorbed,limit=1] 6 minecraft:mob_attack by @e[tag=punch,limit=1]")
+        time.sleep(0.3)
+        expect("a hit that would reach health through absorption consumes a charge",
+               number_after(field("absorbed", "ShieldCharges")) == 2.0, "charges")
+
         run("kill @e[type=!minecraft:player]")
         run('summon agi:anti_golem_illager 0 201 0 {Tags:["ambient"],NoAI:1b,Silent:1b}')
         run("damage @e[tag=ambient,limit=1] 1 minecraft:generic")
@@ -323,10 +352,10 @@ def main() -> None:
         combat_start = time.monotonic()
         time.sleep(0.6)
 
-        effects = field("air", "ActiveEffects")
+        effects = field("air", "active_effects")
         effects_value = effects.split("entity data:", 1)[-1].strip()
         expect("Slow Falling is active while airborne",
-               effects_value not in ("", "[]") and "Id:" in effects_value, effects)
+               "minecraft:slow_falling" in effects_value, effects)
         expect("air bonus starts at zero", number_after(field("air", "NextArrowBonus")) == 0.0, "bonus")
 
         first_arrow, elapsed = wait_for_arrow(4.5, combat_start)
@@ -423,10 +452,10 @@ def main() -> None:
         run("effect clear @e[tag=rider,limit=1] minecraft:slow_falling")
         time.sleep(0.7)
 
-        ride_effects = field("rider", "ActiveEffects")
+        ride_effects = field("rider", "active_effects")
         ride_effects_value = ride_effects.split("entity data:", 1)[-1].strip()
         expect("riding an off-ground mount does not apply Slow Falling",
-               ride_effects_value in ("", "[]") or "Id:" not in ride_effects_value, ride_effects)
+               "minecraft:slow_falling" not in ride_effects_value, ride_effects)
 
         ride_arrow, _ = wait_for_arrow(6.5)
         expect("a mounted archer can still release an arrow", ride_arrow is not None, arrow_damage(ride_arrow))

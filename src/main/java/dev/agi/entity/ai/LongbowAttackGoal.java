@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.Items;
 
 /**
  * A deliberately slow bow goal. It raises the bow, holds it for the full draw,
@@ -106,7 +107,7 @@ public class LongbowAttackGoal<T extends Mob & RangedAttackMob> extends Goal {
                 }
             }
         } else if (--this.attackTime <= 0 && this.seeTime >= -60) {
-            InteractionHand hand = ProjectileUtil.getWeaponHoldingHand(this.mob, item -> item instanceof BowItem);
+            InteractionHand hand = ProjectileUtil.getWeaponHoldingHand(this.mob, Items.BOW);
             this.mob.startUsingItem(hand);
         }
     }

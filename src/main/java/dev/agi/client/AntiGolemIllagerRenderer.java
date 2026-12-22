@@ -20,10 +20,10 @@ public class AntiGolemIllagerRenderer extends IllagerRenderer<AntiGolemIllager> 
     public static final float TOTAL_SCALE = VANILLA_ILLAGER_SCALE * HEIGHT_SCALE;
 
     private static final ResourceLocation[] SHIELD_TEXTURES = {
-            new ResourceLocation(Agi.MODID, "textures/entity/anti_golem_illager.png"),
-            new ResourceLocation(Agi.MODID, "textures/entity/anti_golem_illager_shield1.png"),
-            new ResourceLocation(Agi.MODID, "textures/entity/anti_golem_illager_shield2.png"),
-            new ResourceLocation(Agi.MODID, "textures/entity/anti_golem_illager_shield3.png")
+            ResourceLocation.fromNamespaceAndPath(Agi.MODID, "textures/entity/anti_golem_illager.png"),
+            ResourceLocation.fromNamespaceAndPath(Agi.MODID, "textures/entity/anti_golem_illager_shield1.png"),
+            ResourceLocation.fromNamespaceAndPath(Agi.MODID, "textures/entity/anti_golem_illager_shield2.png"),
+            ResourceLocation.fromNamespaceAndPath(Agi.MODID, "textures/entity/anti_golem_illager_shield3.png")
     };
 
     public AntiGolemIllagerRenderer(EntityRendererProvider.Context context) {

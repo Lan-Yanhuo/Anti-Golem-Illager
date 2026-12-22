@@ -1,5 +1,6 @@
 package dev.agi.entity;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -8,7 +9,6 @@ import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The longbow's priority list.
@@ -18,7 +18,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * that entity type is deliberately not present in the shipped mod. On top of
  * that there is an explicitly requested short list: anything that is a
  * {@link SnowGolem}, or whose registry path is a copper golem. Copper golems
- * do not exist in vanilla 1.20.1, so the latter is a path check rather than a
+ * do not exist in vanilla 1.21.1, so the latter is a path check rather than a
  * hard class dependency; it matches {@code friendsandfoes:copper_golem} and
  * similar ids automatically.</p>
  */
@@ -54,7 +54,7 @@ public final class PreyClassifier {
             return true;
         }
 
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(candidate.getType());
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(candidate.getType());
         if (id == null) {
             return false;
         }

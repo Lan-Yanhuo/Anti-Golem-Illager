@@ -112,10 +112,10 @@ public class AntiGolemIllager extends AbstractIllager implements RangedAttackMob
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(DATA_SHIELD_CHARGES, MAX_SHIELD_CHARGES);
-        this.entityData.define(DATA_NEXT_ARROW_BONUS, 0.0F);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_SHIELD_CHARGES, MAX_SHIELD_CHARGES);
+        builder.define(DATA_NEXT_ARROW_BONUS, 0.0F);
     }
 
     public int getShieldCharges() {
@@ -208,7 +208,7 @@ public class AntiGolemIllager extends AbstractIllager implements RangedAttackMob
     }
 
     @Override
-    public void applyRaidBuffs(int wave, boolean unused) {
+    public void applyRaidBuffs(ServerLevel serverLevel, int wave, boolean unused) {
     }
 
     @Override
@@ -222,7 +222,7 @@ public class AntiGolemIllager extends AbstractIllager implements RangedAttackMob
             return;
         }
 
-        Arrow arrow = new Arrow(serverLevel, this);
+        Arrow arrow = new Arrow(serverLevel, this, new ItemStack(Items.ARROW), null);
         double bonusForThisArrow = this.getNextArrowBonus();
         arrow.setBaseDamage(BASE_ARROW_DAMAGE + bonusForThisArrow);
 

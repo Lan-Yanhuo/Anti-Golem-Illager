@@ -9,33 +9,39 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-@Mod.EventBusSubscriber(modid = Agi.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = Agi.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class CombatEvents {
     private CombatEvents() {
     }
 
     /**
      * The ward only spends a charge when the hit would actually have taken
-     * health after armour, enchantments, resistance and absorption. A
-     * zero-damage snowball (or any other harmless direct hit) therefore
-     * rattles off without touching the ward.
+     * health after armour, enchantments, resistance and absorption. This is
+     * NeoForge's final-damage event; armour and resistance are already
+     * applied, while absorption is applied after this event. Subtract the
+     * target's current absorption before deciding, so a hit that is fully
+     * absorbed does not touch the ward.
      *
-     * <p>The ward no longer affects knockback in any way; all ordinary
-     * knockback is left exactly as vanilla produces it.</p>
+     * <p>The ward never affects knockback. All ordinary knockback is left
+     * exactly as vanilla produces it.</p>
      */
     @SubscribeEvent
-    public static void onLivingDamage(LivingDamageEvent event) {
+    public static void onLivingDamage(LivingDamageEvent.Pre event) {
         if (!(event.getEntity() instanceof AntiGolemIllager illager) || illager.level().isClientSide) {
             return;
         }
-        if (event.getAmount() <= 0.0F) {
+        if (event.getNewDamage() <= 0.0F) {
+            return;
+        }
+        // Absorption is handled after this event. A hit that cannot reach
+        // health even after absorption is a zero-damage hit for the ward.
+        if (event.getNewDamage() - illager.getAbsorptionAmount() <= 0.0F) {
             return;
         }
 
@@ -58,7 +64,7 @@ public final class CombatEvents {
 
         int remaining = charges - 1;
         illager.setShieldCharges(remaining);
-        event.setAmount(0.0F);
+        event.setNewDamage(0.0F);
 
         if (illager.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
@@ -78,7 +84,7 @@ public final class CombatEvents {
      * raider-vs-raider behavior is left alone.
      */
     @SubscribeEvent
-    public static void onLivingAttack(LivingAttackEvent event) {
+    public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide) {
             return;
         }

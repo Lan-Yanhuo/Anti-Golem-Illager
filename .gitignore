@@ -1,8 +1,9 @@
-# Gradle, Forge dev runs and build output
+# Gradle, NeoForge dev runs and build output
 build/
 .gradle/
 run/
 run-client/
+run-natural/
 out/
 
 # Compiled Java and packages. The Gradle wrapper jar is intentionally tracked.
@@ -19,6 +20,7 @@ replay_pid*
 
 # Logs and Python tooling
 *.log
+!docs/verification-*.log
 __pycache__/
 *.pyc
 

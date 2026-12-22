@@ -1,0 +1,33 @@
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-22 19:05:50 +0800"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:plains": "2026-12-22 19:05:50 +0800"
+    },
+    "done": false
+  },
+  "minecraft:adventure/root": {
+    "criteria": {
+      "killed_something": "2026-12-22 19:07:17 +0800"
+    },
+    "done": true
+  },
+  "minecraft:adventure/kill_a_mob": {
+    "criteria": {
+      "agi:anti_golem_illager": "2026-12-22 19:07:17 +0800"
+    },
+    "done": true
+  },
+  "agi:agi_era": {
+    "criteria": {
+      "killed_anti_golem_illager": "2026-12-22 19:07:17 +0800"
+    },
+    "done": true
+  },
+  "DataVersion": 3955
+}

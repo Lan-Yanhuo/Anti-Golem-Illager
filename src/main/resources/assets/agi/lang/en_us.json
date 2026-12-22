@@ -1,4 +1,6 @@
 {
   "entity.agi.anti_golem_illager": "Anti-Golem Illager",
-  "item.agi.anti_golem_illager_spawn_egg": "Anti-Golem Illager Spawn Egg"
+  "item.agi.anti_golem_illager_spawn_egg": "Anti-Golem Illager Spawn Egg",
+  "advancements.agi.agi_era.title": "AGI Era",
+  "advancements.agi.agi_era.description": "Kill an Anti-Golem Illager"
 }
