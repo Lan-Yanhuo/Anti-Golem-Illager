@@ -1,5 +1,7 @@
 # Anti-Golem Illager (AGI) — NeoForge 1.21.1
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 > "I've completely solved JEPA. I will open source it later."
 
 A purely satirical Minecraft mod, because every good joke deserves an acronym.
@@ -237,11 +239,22 @@ missing-texture errors. In the advancement check the client log showed both
 - `docs/` — verification notes, test logs and client screenshot
 - The original Forge 1.20.1 project is on the repository's `main` branch.
 
+## License
+
+Original AGI code is licensed under the [MIT + NO CLAUDE License
+(MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/LICENSE); see
+[`LICENSE`](LICENSE). This is a source-available license, not an OSI-approved
+open-source license. The license excludes Anthropic, PBC and its affiliates as
+defined in Section 2.
+
+The Mojang-derived texture and advancement data noted below are not relicensed
+by MITNC.
+
 ## Credits / legal
 
-Original code is MIT-licensed (see [`LICENSE`](LICENSE)). The texture generator
-starts from the vanilla 64×64 pillager UV layout and remaps/overlays it; it
-does not reuse any code. The wind rings reuse Mojang's 1.21.1
+The texture generator starts from the vanilla 64×64 pillager UV layout and
+remaps/overlays it; it does not reuse any code. The wind rings reuse Mojang's
+1.21.1
 `textures/entity/breeze/breeze_wind.png`; the copy is bundled under this mod's
 namespace. The Monster Hunter advancement override is a modified copy of the
 vanilla 1.21.1 advancement data with the original criteria retained. "Anti-Golem Illager" is not affiliated with anyone who has fully
