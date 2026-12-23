@@ -1,5 +1,7 @@
 # Anti-Golem Illager (AGI)
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 > “I've completely solved JEPA. I will open source it later.”
 
 A purely satirical Minecraft mod, because every good joke deserves an acronym.
@@ -174,11 +176,21 @@ so no manual arena setup is needed.
 - `tools/make_textures.py` — reproducible texture generation from a 64×64
   illager UV sheet (reference copy under `tools/reference/`)
 
+## License
+
+Original AGI code is licensed under the [MIT + NO CLAUDE License
+(MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/LICENSE); see
+[`LICENSE`](LICENSE). This is a source-available license, not an OSI-approved
+open-source license. The license excludes Anthropic, PBC and its affiliates as
+defined in Section 2.
+
+The Mojang-derived texture noted below is not relicensed by MITNC.
+
 ## Credits / legal
 
-Original code is MIT-licensed (see `LICENSE`). The texture generator starts
-from the vanilla 64×64 pillager UV layout and remaps/overlays it; it does not
-reuse any code. The wind rings reuse Mojang's 1.21.1
+The texture generator starts from the vanilla 64×64 pillager UV layout and
+remaps/overlays it; it does not reuse any code. The wind rings reuse Mojang's
+1.21.1
 `textures/entity/breeze/breeze_wind.png` (copied from the 1.21.1 installation
 in the workspace) because that is the requested Breeze wind look. “Anti-Golem
 Illager” is not affiliated with anyone who has fully solved JEPA.
